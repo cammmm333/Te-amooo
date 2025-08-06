@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Te Amo</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: black;
+      color: pink;
+      font-family: sans-serif;
+    }
+    .te-amo {
+      position: absolute;
+      font-size: 24px;
+      pointer-events: none;
+      user-select: none;
+      animation: flotar 3s ease-out forwards;
+    }
+
+    @keyframes flotar {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  document.body.addEventListener("click", function(e) {
+    const texto = document.createElement("div");
+    texto.classList.add("te-amo");
+    texto.style.left = e.clientX + "px";
+    texto.style.top = e.clientY + "px";
+    texto.textContent = "Te amo 💖";
+    document.body.appendChild(texto);
+
+    setTimeout(() => {
+      texto.remove();
+    }, 3000);
+  });
+</script>
+
+</body>
+</html>
